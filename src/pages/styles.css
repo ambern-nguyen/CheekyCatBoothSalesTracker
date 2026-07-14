@@ -1,0 +1,793 @@
+@import url('https://fonts.googleapis.com/css?family=Chewy:400,700&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #FFE8EC;
+  color: #480025;
+}
+
+.app {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  min-height: 100vh;
+}
+
+.catalog {
+  padding: 24px;
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.artist-section {
+  margin-bottom: 32px;
+}
+
+.item-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 12px;
+}
+
+.item-button {
+  aspect-ratio: 1 / 1;
+  border: 2px solid #3b3b3b;
+  border-radius: 12px;
+  background: white;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: bold;
+  padding: 10px;
+  color: #3b3b3b;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.item-button:hover {
+  background: #FFE8EC;
+}
+
+.item-button small {
+  font-weight: normal;
+}
+
+.order-panel {
+  background: white;
+  border-left: 2px solid #ddd;
+  padding: 24px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.order-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.order-line p {
+  margin: 4px 0;
+  color: #666;
+}
+
+.order-line small {
+  color: #008000;
+}
+
+.finish-button,
+.clear-button,
+.app-header button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.finish-button {
+  background: #FF69B4;
+  color: white;
+}
+
+.clear-button {
+  background: #ddd;
+}
+
+.app-header button {
+  width: auto;
+  float: right;
+  background: #FF69B4;
+  color: white;
+}
+
+.remove-item-button {
+  border: none;
+  background: transparent;
+  color: #a00;
+  font-size: 22px;
+  cursor: pointer;
+  padding: 0 6px;
+  align-self: flex-start;
+}
+
+.remove-item-button:hover {
+  color: red;
+}
+
+.order-line-info {
+  flex: 1;
+}
+
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.price-modal {
+  background: white;
+  padding: 24px;
+  border-radius: 14px;
+  width: 320px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+}
+
+.price-modal h2 {
+  margin-top: 0;
+}
+
+.price-modal input {
+  width: 100%;
+  padding: 12px;
+  font-size: 20px;
+  margin: 16px 0;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.modal-actions button {
+  flex: 1;
+  padding: 10px;
+  cursor: pointer;
+}
+
+.nav-bar {
+  display: flex;
+  gap: 20px;
+  padding: 16px 24px;
+  background: #FF69B4;
+}
+
+.nav-bar a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.analytics-page {
+  padding: 24px;
+}
+
+.analytics-page table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 32px;
+  background: white;
+}
+
+.analytics-page th,
+.analytics-page td {
+  border: 1px solid #FFE8EC;
+  padding: 10px;
+  text-align: left;
+}
+
+.analytics-page th {
+  background: #FF69B4;
+  color: white;
+}
+
+.analytics-page h2,
+.analytics-page h3 {
+  margin-bottom: 12px;
+}
+
+.edit-item-card {
+  cursor: default;
+}
+
+.edit-item-card input[type="color"] {
+  width: 48px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.color-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.color-swatch {
+  width: 20px;
+  height: 20px;
+  border: 1px solid #555;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.color-swatch:hover {
+  transform: scale(1.15);
+}
+
+/* ===================================
+   CSS CUSTOM PROPERTIES & COLOR SCHEME
+   =================================== */
+:root {
+  /* Primary background colors */
+  --bg: #fff0f3;
+  --panel: #fff0f3;
+  --panel-strong: #ffb3c1;
+  
+  /* Text and typography colors */
+  --ink: #3b3b3b;  /* Primary text color */
+  --muted: #FF69B4;  /* Secondary text color */
+  --line: #FF69B4;  /* Border color */
+  
+  /* Accent and highlight colors */
+  --accent: #FF69B4;  /* Primary CTA and accent color */
+  --accent-dark: #FF69B4;  /* Darker accent for hover states */
+  
+  /* Shadow and spacing */
+  --shadow: 0 20px 45px rgba(88, 53, 34, 0.12);  /* Elevation shadow */
+  --radius: 24px;  /* Border radius for cards and panels */
+}
+
+/* ===================================
+   GLOBAL STYLES & LAYOUT
+   =================================== */
+
+/* Reset and box-model consistency */
+* {
+  box-sizing: border-box;
+}
+
+/* Body and background setup */
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: Arial, sans-serif;
+  background: #fff0f3;
+}
+
+/* Main content container - max width with responsive margins */
+.shell {
+  width: min(1120px, calc(100% - 28px));
+  margin: 0 auto;
+  padding: 28px 0 52px;
+}
+
+/* ===================================
+   HERO SECTION & TYPOGRAPHY
+   =================================== */
+
+/* Hero section with brand messaging */
+.hero {
+  padding: 16px 0 12px;
+}
+
+/* Small uppercase label (appears above headings) */
+.eyebrow {
+  margin: 0 0 10px;
+  color: var(--accent-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+/* Main headings - serif font for elegance */
+h1,
+h2 {
+  font-family: "Chewy";
+  line-height: 1.05;
+  color: #3b3b3b;
+  margin-bottom: 10px;
+}
+
+/* Page title - large responsive size */
+h1 {
+  max-width: 90ch;
+  margin: 0;
+  font-size: clamp(2.75rem, 5.4vw, 5.1rem);
+}
+
+/* Section headings */
+h2 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+}
+
+/* ===================================
+   TEXT CONTENT & LEAD PARAGRAPHS
+   =================================== */
+
+/* Descriptive text content - muted color for secondary information */
+.lede,
+.uploader-copy p,
+.status,
+.drop-zone span {
+  color: var(--muted);
+}
+
+/* Lead paragraph under hero heading */
+.lede {
+  max-width: 54rem;
+  margin: 14px 0 0;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* ===================================
+   PANELS & CONTAINERS
+   =================================== */
+
+/* Reusable card/panel container with glass effect */
+.panel {
+  margin-top: 16px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: white;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+}
+
+/* ===================================
+   UPLOADER SECTION
+   =================================== */
+
+/* Uploader section layout - grid with consistent gaps */
+.uploader {
+  display: grid;
+  gap: 14px;
+}
+
+/* Action buttons container - flex for responsive wrapping */
+.uploader-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ===================================
+   BUTTONS & INTERACTIVE ELEMENTS
+   =================================== */
+
+/* Primary and secondary button base styles */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 800;
+  text-decoration: none;
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    background-color 160ms ease;
+}
+
+/* Button hover and focus states - slight lift effect */
+.button:hover,
+.button:focus-within {
+  transform: translateY(-1px);
+}
+
+/* Primary CTA button - gradient background with shadow */
+.button.primary {
+  color: #fff0f3;
+  box-shadow: 0 14px 28px rgba(143, 59, 29, 0.24);
+}
+
+/* Secondary button - light background with subtle border */
+.button.secondary {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.66);
+  border: 1px solid var(--line);
+}
+
+/* Hide file input elements (labels act as buttons) */
+.button input {
+  display: none;
+}
+
+
+/* ===================================
+   DASHBOARD & STATISTICS
+   =================================== */
+
+/* Main dashboard container */
+.dashboard {
+  display: grid;
+  gap: 16px;
+}
+
+/* Utility class to hide elements */
+.hidden {
+  display: none;
+}
+
+/* Grid layout for 4 stat cards - responsive on smaller screens */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+/* Individual stat card within the grid */
+.stat-card {
+  padding: 14px;
+  margin-top: 15px;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid #FF69B4;
+}
+
+.stat-card1 {
+  padding: 14px;
+  margin-top: 15px;
+  border-radius: 18px;
+  background: #fdeff6;
+  border: 1px solid #FF69B4;
+}
+
+/* Label text above stat value */
+.stat-label {
+  display: block;
+  max-width: 10ch;
+  margin-bottom: 8px;
+  color: #FF69B4;
+  font-size: 0.9rem;
+}
+
+/* Large number display for statistics */
+.stat-value {
+  font-size: clamp(1.6rem, 2.8vw, 2.3rem);
+  font-weight: 800;
+  color: #3b3b3b;
+}
+
+/* ===================================
+   SECTION HEADINGS
+   =================================== */
+
+/* Section header with title and optional action/filter controls */
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: end;
+  margin-bottom: 12px;
+  color: #FF69B4;
+}
+
+/* ===================================
+   TABLES & DATA DISPLAYS
+   =================================== */
+
+/* Wrapper for horizontal scrolling on small screens */
+.table-wrap {
+  overflow-x: auto;
+}
+
+/* Table base styles */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* Table header and cell styles */
+th,
+td {
+  padding: 10px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  white-space: nowrap;
+}
+
+/* Header cells - uppercase labels */
+th {
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Remove border from last row */
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ===================================
+   EVENT CARDS GRID
+   =================================== */
+
+/* Grid layout for event cards - auto-fit responsive columns */
+.event-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+/* ===================================
+   COST INPUT FIELDS
+   =================================== */
+
+/* Individual cost input field card */
+.cost-input-card {
+  padding: 12px;
+  border-radius: 16px;
+  border: 1px solid #FF69B4;
+  background: #fff7f8;;
+}
+
+/* Label and input grouping */
+.cost-input-card label {
+  display: grid;
+  gap: 8px;
+  font-weight: 700;
+}
+
+/* Input field styling */
+.cost-input-card input {
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 12px;
+  border: 1px solid #FF69B4;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.94);
+  font: inherit;
+  color: var(--ink);
+}
+
+/* Input focus state - accent highlight */
+.cost-input-card input:focus {
+  outline: 2px solid #FF69B4;
+  border-color: #FF69B4;
+}
+
+/* Metadata text below input (e.g. unit price) */
+.cost-input-meta {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ===================================
+   ARTIST ITEM SECTIONS
+   =================================== */
+
+/* Grid layout for artist item cards */
+.artist-item-sections {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 12px;
+}
+
+/* Individual artist item card */
+.artist-item-card {
+  padding: 16px;
+  border-radius: 18px;
+  background:
+    rgba(255, 255, 255, 0.82),
+    var(--panel-strong);
+  border: 1px solid #3b3b3b;
+}
+
+/* Artist name/title within card */
+.artist-item-card h3 {
+  margin: 0 0 12px;
+  font-size: 1.2rem;
+  font-family: "Arial", sans-serif;
+  color: #3b3b3b;
+}
+
+/* ===================================
+   ITEM RANKING AND LISTING
+   =================================== */
+
+/* List of ranked items (bought items grouped by artist) */
+.item-rank-list {
+  display: grid;
+  gap: 8px;
+}
+
+/* Single item row within ranking list */
+.item-rank-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  gap: 8px;
+  align-items: center;
+  padding-top: 8px;
+  border-top: 1px solid #FF69B4;
+}
+
+/* First item in list - no top border */
+.item-rank-row:first-child {
+  padding-top: 0;
+  border-top: none;
+}
+
+/* Circular rank number badge */
+.rank-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: #FF69B4;
+  color: var(--accent-dark);
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+
+/* Metadata for ranked item (units sold, revenue, etc) */
+.item-rank-meta {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+/* ===================================
+   EVENT CARDS (Individual Events)
+   =================================== */
+
+/* Individual event detail card */
+.event-card {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 18px;
+  background:
+    rgba(255, 255, 255, 0.78),
+    var(--panel-strong);
+  border: 1px solid #FF69B4;
+}
+
+/* Event card title - market name and date */
+.event-card h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-family: "Arial", sans-serif;
+}
+
+/* Metadata text in event card (date, location info) */
+.event-meta {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+/* Highlight row showing total event revenue */
+.event-highlight {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* Large total revenue amount in event card */
+.event-total {
+  font-size: 1.75rem;
+  font-weight: 800;
+}
+
+/* ===================================
+   MINI LISTS & DATA ROWS
+   =================================== */
+
+/* Compact list display within cards */
+.mini-list {
+  display: grid;
+  gap: 6px;
+}
+
+/* Single row in a mini list (artist and amount) */
+.mini-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 6px;
+  border-top: 1px solid #FF69B4;
+}
+
+/* First row in mini list - no top border */
+.mini-row:first-child {
+  padding-top: 0;
+  border-top: none;
+}
+
+/* ===================================
+   RESPONSIVE DESIGN - TABLETS
+   =================================== */
+
+@media (max-width: 900px) {
+  /* Reduce stat cards from 4 columns to 2 on tablets */
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ===================================
+   RESPONSIVE DESIGN - MOBILE
+   =================================== */
+
+@media (max-width: 640px) {
+  /* Reduce side padding on mobile */
+  .shell {
+    width: min(100% - 20px, 1180px);
+    padding-top: 24px;
+  }
+
+  /* Adjust panel padding for small screens */
+  .panel {
+    padding: 16px;
+    border-radius: 20px;
+    border: 1px solid #FF69B4;
+  }
+
+  /* Stack stat cards in single column on mobile */
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Stack action buttons vertically on mobile */
+  .uploader-actions {
+    flex-direction: column;
+  }
+
+  /* Full-width buttons on mobile */
+  .button {
+    width: 100%;
+  }
+
+  /* Adjust drop zone padding for mobile */
+  .drop-zone {
+    padding: 22px 16px;
+  }
+}
