@@ -477,6 +477,26 @@ h2 {
   border: 1px solid #FF69B4;
 }
 
+.market-card-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.market-card-link:hover,
+.market-card-link:focus-visible {
+  outline: 2px solid #3b3b3b;
+  outline-offset: 2px;
+}
+
+.detail-header {
+  display: grid;
+  gap: 10px;
+}
+
+.detail-header .button {
+  justify-self: start;
+}
+
 /* Label text above stat value */
 .stat-label {
   display: block;

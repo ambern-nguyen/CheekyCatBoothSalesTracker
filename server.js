@@ -182,6 +182,31 @@ function getOrders() {
   return parseOrderRows(rows);
 }
 
+function getMarketItems(marketName) {
+  return db.prepare(`
+    SELECT
+      o.order_id,
+      o.timestamp,
+      i.item_id,
+      i.item_name,
+      i.artist_id,
+      i.artist_name,
+      i.final_price
+    FROM orders o
+    JOIN order_items i ON i.order_id = o.order_id
+    WHERE o.market_name = ?
+    ORDER BY o.created_at ASC, i.id ASC
+  `).all(marketName).map((row) => ({
+    orderId: row.order_id,
+    timestamp: row.timestamp,
+    itemId: row.item_id,
+    itemName: row.item_name,
+    artistId: row.artist_id,
+    artistName: row.artist_name,
+    finalPrice: Number(row.final_price) || 0,
+  }));
+}
+
 function replaceOrders(orderLogs) {
   if (!Array.isArray(orderLogs)) {
     throw new Error("Order data must be an array.");
@@ -463,30 +488,6 @@ function buildAnalyticsSummary(orderLogs) {
   };
 }
 
-function maybeSeedOrdersFromLegacyState() {
-  // Migrate any old localStorage-backed orders into SQLite once, then leave them there.
-  const currentOrders = db.prepare("SELECT COUNT(*) AS count FROM orders").get();
-
-  if (currentOrders.count > 0) {
-    return;
-  }
-
-  const legacyState = selectStateStatement.get();
-  const legacyOrders = parseJson(legacyState?.order_logs, []);
-
-  if (!Array.isArray(legacyOrders) || legacyOrders.length === 0) {
-    return;
-  }
-
-  replaceOrders(legacyOrders);
-}
-
-if (!selectStateStatement.get()) {
-  saveState();
-}
-
-maybeSeedOrdersFromLegacyState();
-
 const app = express();
 app.use(express.json({ limit: "2mb" }));
 
@@ -511,6 +512,17 @@ app.put("/api/state", (request, response) => {
 
 app.get("/api/orders", (_request, response) => {
   response.json(getOrders());
+});
+
+app.get("/api/market-items", (request, response) => {
+  const marketName = typeof request.query.marketName === "string" ? request.query.marketName.trim() : "";
+
+  if (!marketName) {
+    response.status(400).json({ error: "A market name is required." });
+    return;
+  }
+
+  response.json(getMarketItems(marketName));
 });
 
 app.put("/api/orders", (request, response) => {

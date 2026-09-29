@@ -4,6 +4,7 @@ import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
 import POSPage from "./pages/POSPage";
 import Analytics from "./pages/Analytics";
 import MarketSales from "./pages/MarketSales";
+import MarketDetails from "./pages/MarketDetails";
 import {
   loadAppState,
   loadOrders,
@@ -121,7 +122,7 @@ function App() {
           }
         />
 
-        // Market Sales is a lightweight view over the in-memory current market orders.
+        //Market Sales is a lightweight view over the in-memory current market orders.
         <Route path="/market-sales" element={<MarketSales orderLogs={orderLogs} />} />
 
         <Route
@@ -132,6 +133,7 @@ function App() {
             />
           }
         />
+        <Route path="/analytics/market/:marketName" element={<MarketDetails />} />
       </Routes>
     </BrowserRouter>
   );

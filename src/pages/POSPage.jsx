@@ -3,7 +3,6 @@ import "./styles.css";
 
 import { artists, items as defaultItems, discounts } from "./data/pricing";
 import { applyDiscounts } from "./utils/discountUtils";
-import { exportOrdersToXLSX } from "./utils/exportUtils";
 
 import ArtistSection from "./components/ArtistSection";
 import OrderPanel from "./components/OrderPanel";

@@ -1,5 +1,6 @@
 const stateEndpoint = "/api/state";
 const ordersEndpoint = "/api/orders";
+const marketItemsEndpoint = "/api/market-items";
 const analyticsEndpoint = "/api/analytics";
 
 // Small fetch wrapper used by every database-backed request.
@@ -35,6 +36,12 @@ export async function saveAppState(state) {
 // Loads every saved order from SQLite.
 export async function loadOrders() {
   const response = await fetch(ordersEndpoint);
+  return readResponse(response);
+}
+
+// Loads every stored line item for one market.
+export async function loadMarketItems(marketName) {
+  const response = await fetch(`${marketItemsEndpoint}?marketName=${encodeURIComponent(marketName)}`);
   return readResponse(response);
 }
 

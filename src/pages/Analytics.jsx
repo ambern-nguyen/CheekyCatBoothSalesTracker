@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 
 import { loadAnalytics as loadAnalyticsFromApi } from "./utils/appStateApi";
 
@@ -31,7 +32,6 @@ function titleCase(value) {
 function Analytics({ loadAnalytics = loadAnalyticsFromApi }) {
   const [summary, setSummary] = useState(null);
   const [status, setStatus] = useState("Loading SQLite sales data...");
-  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     let isActive = true;
@@ -53,11 +53,6 @@ function Analytics({ loadAnalytics = loadAnalyticsFromApi }) {
 
         setSummary(null);
         setStatus(error.message || "Unable to load analytics data.");
-      })
-      .finally(() => {
-        if (isActive) {
-          setIsLoading(false);
-        }
       });
 
     return () => {
@@ -79,13 +74,14 @@ function Analytics({ loadAnalytics = loadAnalyticsFromApi }) {
         <p className="lede">
           View sales data for all completed markets, including revenue, discounts, and top-selling items.
         </p>
+        <p className="status">{status}</p>
       </section>
 
       <section className={`dashboard${summary ? "" : " hidden"}`}>
         <div className="stats-grid">
           <article className="stat-card">
             <span className="stat-label">Markets</span>
-            <strong className="stat-value">{formatInteger(marketCount-1)}</strong>
+            <strong className="stat-value">{formatInteger(marketCount)}</strong>
           </article>
           <article className="stat-card">
             <span className="stat-label">Artists</span>
@@ -113,11 +109,15 @@ function Analytics({ loadAnalytics = loadAnalyticsFromApi }) {
               const topArtists = event.artistTotals.slice(0, 3);
 
               return (
-                <article key={event.eventLabel} className="stat-card1">
+                <Link
+                  key={event.eventLabel}
+                  className="stat-card1 market-card-link"
+                  to={`/analytics/market/${encodeURIComponent(event.marketName)}`}
+                >
                   <p className="eyebrow">{event.date ?? "Date not detected"}</p>
                   <h3>{titleCase(event.marketName.substring(4, event.marketName.length))}</h3>
                   <p className="status"> {formatCurrency(event.grossRevenue)} 
-                     &nbsp;revenue · {formatCurrency(event.discountTotal)}  discounts
+                     &nbsp;revenue · {formatCurrency(event.discountTotal)}  discounted
                   </p>
                   <div className="item-rank-list">
                     {topArtists.map((artist) => (
@@ -127,7 +127,7 @@ function Analytics({ loadAnalytics = loadAnalyticsFromApi }) {
                       </div>
                     ))}
                   </div>
-                </article>
+                </Link>
               );
             })}
             {events.length === 0 ? <p className="status">No completed markets yet.</p> : null}
@@ -183,7 +183,7 @@ function Analytics({ loadAnalytics = loadAnalyticsFromApi }) {
           <div className="section-heading">
             <div>
               <p className="eyebrow">Items</p>
-              <h2>Overall item performance</h2>
+              <h2>Overall Item Performance</h2>
             </div>
           </div>
           <div className="table-wrap">

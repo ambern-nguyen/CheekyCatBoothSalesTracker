@@ -118,6 +118,24 @@ export const items = [
     color: "#fff5b8",
   },
   {
+    id: "a-wallet",
+    name: "Felt Wallet",
+    artistId: "Amber",
+    basePrice: 15,
+    variablePrice: false,
+    discountGroup: null,
+    color: "#fff5b8",
+  },
+  {
+    id: "a-print",
+    name: "Print",
+    artistId: "Amber",
+    basePrice: 8,
+    variablePrice: false,
+    discountGroup: null,
+    color: "#fff5b8",
+  },
+  {
     id: "a-clearance-item",
     name: "Clearance Item",
     artistId: "Amber",
@@ -279,6 +297,15 @@ export const items = [
     discountGroup: "bookmarks",
     color: "#fff5b8",
   },
+  {
+    id: "ar-doggy",
+    name: "Dog Print",
+    artistId: "Arden",
+    basePrice: 4,
+    variablePrice: false,
+    discountGroup: "dogs",
+    color: "#fff5b8",
+  },
 ];
 
 export const discounts = [
@@ -344,5 +371,12 @@ export const discounts = [
     discountGroup: "paint-samples",
     quantity: 5,
     bundlePrice: 10,
+  },
+  {
+    id: "dog-bundle",
+    name: "2 dogs for $6",
+    discountGroup: "dogs",
+    quantity: 2,
+    bundlePrice: 6,
   },
 ]; 
